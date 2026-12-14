@@ -6,6 +6,11 @@
   font-style: normal;
 }
 
+html {
+  /* Keep room for the scrollbar so pages don't shift sideways when one scrolls */
+  scrollbar-gutter: stable;
+}
+
 body {
   font-family: "Sarabun", sans-serif;
   font-weight: 400;
@@ -87,4 +92,12 @@ h1, h2, h3, h4, h5, h6 {
 
 .icon-wrapper {
   min-width: 100px; /* Adjust the width as needed */
+}
+
+/* Soft glow behind text that sits straight on the topo background */
+.halo {
+  text-shadow: 0 0 2px #fff, 0 0 6px rgba(255, 255, 255, 0.8);
+}
+.dark .halo {
+  text-shadow: 0 0 2px #000, 0 0 6px rgba(0, 0, 0, 0.8);
 }

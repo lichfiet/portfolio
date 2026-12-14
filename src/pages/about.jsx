@@ -1,3 +1,5 @@
+import GithubGraph from "../components/GithubGraph";
+
 const panel =
   "rounded-2xl bg-white/95 dark:bg-neutral-900/95 ring-1 ring-black/10 dark:ring-white/10 shadow-xl shadow-black/25 p-6 md:p-8";
 
@@ -19,8 +21,22 @@ const STACK = [
 
 const About = function () {
   return (
-    <div className="container mx-auto px-4 md:px-20 pb-16 text-black dark:text-neutral-200">
-      <div className="max-w-3xl mx-auto space-y-6">
+    <div className="container mx-auto px-4 md:px-10 xl:px-20 pb-16 text-black dark:text-neutral-200">
+      <div className="max-w-6xl mx-auto grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] items-start">
+        <aside className="order-2 lg:sticky lg:top-6 space-y-6">
+          <section className={panel}>
+            <h2 className="text-2xl font-semibold text-black dark:text-white mb-4 text-xl lg:text-2xl">What I work with</h2>
+            <ul className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-3 gap-4">
+              {STACK.map(([icon, name]) => (
+                <li key={name} className="flex flex-col items-center gap-1.5 text-center">
+                  <i className={`${icon} text-4xl`} aria-hidden="true"></i>
+                  <span className="text-xs text-neutral-600 dark:text-neutral-400">{name}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </aside>
+        <div className="order-1 space-y-6 min-w-0">
         <section className={panel}>
           <h1 className="text-3xl font-bold text-black dark:text-white mb-4">About me</h1>
           <div className="space-y-3 leading-relaxed">
@@ -51,16 +67,10 @@ const About = function () {
         </section>
 
         <section className={panel}>
-          <h2 className="text-2xl font-semibold text-black dark:text-white mb-4">What I work with</h2>
-          <ul className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4">
-            {STACK.map(([icon, name]) => (
-              <li key={name} className="flex flex-col items-center gap-1.5 text-center">
-                <i className={`${icon} text-4xl`} aria-hidden="true"></i>
-                <span className="text-xs text-neutral-600 dark:text-neutral-400">{name}</span>
-              </li>
-            ))}
-          </ul>
+          <h2 className="text-2xl font-semibold text-black dark:text-white mb-4">On GitHub</h2>
+          <GithubGraph />
         </section>
+
 
         <section className={panel}>
           <h2 className="text-2xl font-semibold text-black dark:text-white mb-3">Open source</h2>
@@ -103,6 +113,7 @@ const About = function () {
             className="rounded-lg"
           ></iframe>
         </section>
+        </div>
       </div>
     </div>
   );

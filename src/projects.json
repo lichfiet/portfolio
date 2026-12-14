@@ -16,7 +16,12 @@
     ],
     "repos": [],
     "started_date": "2026-02-17",
-    "liveUrl": "https://openlingoapp.com"
+    "liveUrl": "https://openlingoapp.com",
+    "images": [
+      "/openlingo.webp",
+      "/openlingo-2.webp",
+      "/openlingo-3.webp"
+    ]
   },
   {
     "name": "On Point Garage Doors",
@@ -35,7 +40,12 @@
     ],
     "repos": [],
     "started_date": "2025-08-24",
-    "liveUrl": "https://opgd.trevorlichfield.com"
+    "liveUrl": "https://opgd.trevorlichfield.com",
+    "images": [
+      "/opgd.webp",
+      "/opgd-2.webp",
+      "/opgd-3.webp"
+    ]
   },
   {
     "name": "File Explorer",
@@ -66,7 +76,11 @@
         "link": "https://github.com/lichfiet/file-explorer-infra"
       }
     ],
-    "started_date": "2024-01-01"
+    "started_date": "2024-01-01",
+    "images": [
+      "/explorer.png",
+      "/file explorer.png"
+    ]
   },
   {
     "name": "Portfolio",

@@ -1,5 +1,6 @@
 import { Link, NavLink, Outlet } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { GITHUB_URL, LINKEDIN_URL, RESUME_URL } from "../links";
 import './background.css';
 
 
@@ -69,20 +70,20 @@ export function NavBar() {
                             </NavLink>
                         </li>
                         <li className="hidden md:block text-gray-800">
-                            <a className="dark:text-gray-300 hover:text-gray-400 hidden md:block" href="https://github.com/lichfiet" aria-label="GitHub">
+                            <a className="dark:text-gray-300 hover:text-gray-400 hidden md:block" href={GITHUB_URL} aria-label="GitHub">
                                 <i className="fab fa-github" aria-hidden="true"></i>
                             </a>
                         </li>
 
 
                         <li className="hidden md:block text-gray-800">
-                            <a className="dark:text-gray-300 hover:text-gray-400 hidden md:block" href="https://www.linkedin.com/in/tlichfield/" aria-label="LinkedIn">
+                            <a className="dark:text-gray-300 hover:text-gray-400 hidden md:block" href={LINKEDIN_URL} aria-label="LinkedIn">
                                 <i className="fab fa-linkedin-in" aria-hidden="true"></i>
                             </a>
                         </li>
 
                         <li className="hidden md:block text-gray-800">
-                            <a className="dark:text-gray-300 hover:text-gray-400 hidden md:block" href="/resume.pdf" download="resume.pdf" aria-label="Résumé (PDF)">
+                            <a className="dark:text-gray-300 hover:text-gray-400 hidden md:block" href={RESUME_URL} download="resume.pdf" aria-label="Résumé (PDF)">
                                 <i className="fa fa-file-pdf" aria-hidden="true"></i>
                             </a>
                         </li>
@@ -124,7 +125,7 @@ export function NavBar() {
                             </Link>
                         </li>
                         <li>
-                            <a href="/resume.pdf" download="resume.pdf" onClick={handleMenuToggle} className="text-6xl text-white hover:text-gray-400">
+                            <a href={RESUME_URL} download="resume.pdf" onClick={handleMenuToggle} className="text-6xl text-white hover:text-gray-400">
                                 <i className="fa fa-file-pdf"></i> resume
                             </a>
                         </li>
