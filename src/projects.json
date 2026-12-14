@@ -1,5 +1,55 @@
 [
   {
+    "name": "Terraform Monolith Decomposition",
+    "imgSrc": "/terraform/layout.svg",
+    "about": [
+      "Associated with Lightspeed DMS. I broke up one Terraform root that managed thousands of resources per environment, across three AWS environments in two regions plus shared global resources. It became 13 squad-owned repos and 40+ Terraform Cloud workspaces, done over a couple of months alongside my other work, with zero downtime and nothing recreated. Parallel Claude Code agents did the bulk of the moves, inside guardrails I designed.",
+      {
+        "title": "The problem",
+        "text": "Everything lived in one repo with a long-lived branch per environment (dev, stage and prod), each feeding its own set of workspaces, plus configuration workspaces and feature toggles layered on top. Every change planned against a huge root, the largest plans were slow, and it was hard to tell who owned what."
+      },
+      {
+        "title": "Preparing the ground",
+        "text": "Before moving anything I fixed outstanding drift and caught up on provider and module versions, deleted toggles that were on in every environment along with the code behind them, and moved large shared functionality into versioned module repos. The goal was to make each later move a no-op."
+      },
+      {
+        "title": "Designing the target",
+        "text": "I split everything by squad ownership, with repos arranged to match the org structure. Each repo has a single main branch and one .tfvars file per environment, and Terraform Cloud picks the right var file for each workspace. Every squad gets a workspace per environment and region, plus a ‑common workspace for global or single-region resources such as CloudFront, Route 53 and some certificates. Splitting by owner was deliberate: it is the step that lets developers eventually propose infrastructure changes to their own stacks through merge requests."
+      },
+      {
+        "title": "Making sure nothing was missed",
+        "text": "I built an inventory tool that lists every resource and checks its owner, using tags we set automatically through the providers' default_tags. Resources with no owner, or claimed by two stacks, were flagged before a move went ahead."
+      },
+      {
+        "title": "Running agents in parallel",
+        "text": "With the targets designed, I ran many Claude Code agents at once, one per target, each working from Claude skills and project context that set out the pattern and its checks: import into the new stack, confirm a no-change plan, let it soak, and only then remove it from the monolith with a removed block (destroy = false). The same context is now how the rest of the team follows the pattern."
+      },
+      {
+        "title": "Where the agents got it wrong",
+        "text": "At first they reached for terraform state rm. It works, but it changes state outside any plan or review, so I made every removal declarative and reviewable. That raised a catch: a removed block can't target a single count or for_each instance, so the pattern became moved (from the indexed address to a plain one) and then removed. I wrote that into the skill so no agent made the mistake twice."
+      },
+      {
+        "title": "Results",
+        "text": "Zero downtime and nothing recreated. Plans on the largest workspaces got up to 15 minutes faster. Every resource has a tagged owner and a home stack, and the pattern is written down in a form both people and agents can follow."
+      },
+      {
+        "title": "What I'd do differently",
+        "text": "More research up front on version compatibility, and drift detection set up before the migration rather than after: a few resources ended up managed by two stacks by accident until we caught them. I'd also be more deliberate about choosing which cleanups to finish before the migration starts."
+      }
+    ],
+    "techStack": [
+      "Terraform",
+      "Terraform Cloud",
+      "AWS",
+      "Claude Code"
+    ],
+    "repos": [],
+    "started_date": "2026-09-01",
+    "images": [
+      "/terraform/layout.svg"
+    ]
+  },
+  {
     "name": "Open Lingo",
     "imgSrc": "/openlingo.webp",
     "about": [

@@ -106,7 +106,16 @@ function ProjectModal({ project, onClose }) {
       <div className="p-6 space-y-4">
         <h2 id="project-title" className="text-2xl font-semibold text-black dark:text-white">{project.name}</h2>
         <div className="space-y-3 leading-relaxed">
-          {project.about.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
+          {project.about.map((paragraph, i) =>
+            typeof paragraph === 'string' ? (
+              <p key={i}>{paragraph}</p>
+            ) : (
+              <section key={i}>
+                <h3 className="font-semibold text-black dark:text-white mt-5 mb-1">{paragraph.title}</h3>
+                <p>{paragraph.text}</p>
+              </section>
+            ),
+          )}
         </div>
         <Tags project={project} />
         <Links project={project} />
