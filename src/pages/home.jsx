@@ -1,8 +1,8 @@
-import { Link } from 'react-router-dom';
 import RecentProjects from '../components/RecentProjects';
+import TypeLink from '../components/TypeLink';
 import { GITHUB_URL, LINKEDIN_URL } from '../links';
 
-const linkRow = 'p-1 lg:p-0.5 text-center text-black dark:text-white font-mono text-5xl lg:text-[clamp(1.6rem,5vh,3rem)]';
+const linkRow = 'p-1 lg:p-0.5 text-left text-black dark:text-white font-mono text-5xl lg:text-[clamp(1.6rem,5vh,3rem)]';
 
 /**
  * On large screens the page is exactly one viewport tall (minus the nav), and the
@@ -24,11 +24,11 @@ const HomePage = function () {
             software easier to deploy and cheaper to keep running.
           </p>
         </div>
-        <nav aria-label="Sections" className="flex flex-col justify-center">
-          <p className={linkRow}><Link to="/projects" className="hover:font-bold">./projects</Link></p>
-          <p className={linkRow}><Link to="/about" className="hover:font-bold">./about</Link></p>
-          <p className={linkRow}><a href={GITHUB_URL} className="hover:font-bold">./github</a></p>
-          <p className={linkRow}><a href={LINKEDIN_URL} className="hover:font-bold">./linkedin</a></p>
+        <nav aria-label="Sections" className="flex flex-col justify-center w-fit mx-auto">
+          <p className={linkRow}><TypeLink to="/projects">./projects</TypeLink></p>
+          <p className={linkRow}><TypeLink to="/about">./about</TypeLink></p>
+          <p className={linkRow}><TypeLink href={GITHUB_URL}>./github</TypeLink></p>
+          <p className={linkRow}><TypeLink href={LINKEDIN_URL}>./linkedin</TypeLink></p>
         </nav>
       </div>
       <RecentProjects compact />
