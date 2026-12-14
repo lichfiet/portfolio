@@ -1,5 +1,4 @@
 import './main.css';
-import './output.css';
 import { NavBar} from './components/navBar.jsx'
 import HomePage from './pages/home.jsx';
 import Projects from './pages/projects.jsx';

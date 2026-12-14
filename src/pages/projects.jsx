@@ -7,8 +7,10 @@ function ProjectCard({ project }) {
         {project.imgSrc ? (
           <img
             src={project.imgSrc}
-            alt={project.name}
-            className="w-full h-full object-cover object-center"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover object-top"
           />
         ) : (
           <span className="text-4xl font-semibold text-neutral-500 dark:text-neutral-500 select-none" aria-hidden>
@@ -77,7 +79,7 @@ function Projects() {
       <header className="mb-8">
         <h1 className="text-3xl md:text-4xl font-bold text-center">Projects</h1>
         <p className="text-center text-neutral-600 dark:text-neutral-400 mt-2 max-w-xl mx-auto">
-          A selection of things I’ve built and worked on.
+          Things I’ve built, at work and on my own.
         </p>
       </header>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

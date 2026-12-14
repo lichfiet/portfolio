@@ -1,24 +1,27 @@
-import { Outlet, useNavigate } from "react-router-dom";
-import { useEffect, useState } from "react"; // Make sure to import useState
+import { Link, NavLink, Outlet } from "react-router-dom";
+import { useEffect, useState } from "react";
 import './background.css';
 
 
 export function NavBar() {
-    const prefersDarkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const [theme, setTheme] = useState(prefersDarkMode ? "dark" : "light");
-
-    let navigate = useNavigate();
-    const [selectedOption, setSelectedOption] = useState("");
-
-    function handleChange(value) {
-        setSelectedOption(value);
-    }
-
+    // Follow the OS setting until the visitor picks one, then remember it
+    const [theme, setTheme] = useState(() => {
+        const saved = localStorage.getItem("theme");
+        if (saved === "light" || saved === "dark") return saved;
+        return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    });
     useEffect(() => {
-        if (selectedOption) {
-            navigate(`/${selectedOption}`);
-        }
-    }, [selectedOption, navigate]);
+        document.documentElement.classList.toggle("dark", theme === "dark");
+        document.documentElement.style.colorScheme = theme;
+    }, [theme]);
+    const toggleTheme = () => {
+        const next = theme === "dark" ? "light" : "dark";
+        localStorage.setItem("theme", next);
+        setTheme(next);
+    };
+
+    const linkClass = ({ isActive }) =>
+        `dark:text-gray-300 hover:text-gray-400 hidden md:block ${isActive ? "underline underline-offset-4" : ""}`;
 
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -28,30 +31,27 @@ export function NavBar() {
 
     return (
         <div className={`${theme === 'light' ? "backgroundLightMode" : "backgroundDarkMode" } flex flex-col min-h-screen ${theme} text-black dark:text-gray-300`}>
-            <div className="fixed bottom-0 p-2">
-                {
-                    /* THEME TOGGLE BUTTON */
-                    theme === "light" ? (
-                        <button className="p-2 rounded-full bg-white outline outline-black outline-1">
-                            <i className="h-4 w-6 text-xl fa-solid fa-sun" onClick={() => setTheme("dark")}></i>
-                        </button>
-                    ) : (
-                        <button className="p-2 rounded-full bg-neutral-800 outline outline-white outline-1 flex justify-center items-center">
-                            <i className="h-6 w-6 text-xl fa-solid fa-moon" onClick={() => setTheme("light")}></i>
-                        </button>
-                    )}
+            <div className="fixed bottom-0 p-2 z-10">
+                <button
+                    type="button"
+                    onClick={toggleTheme}
+                    aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
+                    className={`w-10 h-10 rounded-full outline outline-1 flex justify-center items-center ${theme === "light" ? "bg-white outline-black" : "bg-neutral-800 outline-white"}`}
+                >
+                    <i className={`text-xl fa-solid ${theme === "light" ? "fa-sun" : "fa-moon"}`} aria-hidden="true"></i>
+                </button>
             </div>
             { /* NAVIGATION BAR FOR LARGER SCREENS */}
             <div className="p-6 justify-center items-center">
                 <nav className="container flex flex-row items-center md:space-x-4 dark:bg-neutral-800 bg-neutral-200 text-gray-800 p-3 px-4 lg:px-9 rounded-3xl shadow-xl w-full mx-auto">
-                    <a onClick={() => handleChange("home")} className="text-md md:text-lg font-bold dark:text-gray-300  cursor-pointer">
+                    <Link to="/" className="text-md md:text-lg font-bold dark:text-gray-300">
                         trevor lichfield
-                    </a>
+                    </Link>
                     <ul className="flex space-x-4 ">
                         <li className="hidden md:block text-gray-800">
-                            <a href="#" onClick={(e) => { e.preventDefault(); handleChange("home") }} className="dark:text-gray-300 hover:text-gray-400 hidden md:block">
+                            <NavLink to="/" end className={linkClass}>
                                 home
-                            </a>
+                            </NavLink>
                         </li>
                         {/* <li className="hidden md:block">
                             <a href="#" onClick={() => handleChange("work-experience")} className="text-gray-800 hover:text-gray-400 hidden md:block">
@@ -59,38 +59,40 @@ export function NavBar() {
                             </a>
                         </li> */}
                         <li className="hidden md:block text-gray-800">
-                            <a href="#" onClick={(e) => { e.preventDefault(); handleChange("projects") }} className="dark:text-gray-300 hover:text-gray-400 hidden md:block">
+                            <NavLink to="/projects" className={linkClass}>
                                 projects
-                            </a>
+                            </NavLink>
                         </li>
                         <li className="hidden md:block text-gray-800">
-                            <a href="#" onClick={(e) => { e.preventDefault(); handleChange("about") }} className="dark:text-gray-300 hover:text-gray-400 hidden md:block">
+                            <NavLink to="/about" className={linkClass}>
                                 about
-                            </a>
+                            </NavLink>
                         </li>
                         <li className="hidden md:block text-gray-800">
-                            <a className="dark:text-gray-300 hover:text-gray-400 hidden md:block" href="https://github.com/lichfiet">
-                                <i className="fab fa-github"></i>
-                            </a>
-                        </li>
-
-
-                        <li className="hidden md:block text-gray-800">
-                            <a className="dark:text-gray-300 hover:text-gray-400 hidden md:block" href="https://www.linkedin.com/in/tlichfield/">
-                                <i className="fab fa-linkedin-in"></i>
+                            <a className="dark:text-gray-300 hover:text-gray-400 hidden md:block" href="https://github.com/lichfiet" aria-label="GitHub">
+                                <i className="fab fa-github" aria-hidden="true"></i>
                             </a>
                         </li>
 
+
                         <li className="hidden md:block text-gray-800">
-                            <a className="dark:text-gray-300 hover:text-gray-400 hidden md:block" href="/resume.pdf" download="resume.pdf">
-                                <i className="fa fa-file-pdf"></i>
+                            <a className="dark:text-gray-300 hover:text-gray-400 hidden md:block" href="https://www.linkedin.com/in/tlichfield/" aria-label="LinkedIn">
+                                <i className="fab fa-linkedin-in" aria-hidden="true"></i>
+                            </a>
+                        </li>
+
+                        <li className="hidden md:block text-gray-800">
+                            <a className="dark:text-gray-300 hover:text-gray-400 hidden md:block" href="/resume.pdf" download="resume.pdf" aria-label="Résumé (PDF)">
+                                <i className="fa fa-file-pdf" aria-hidden="true"></i>
                             </a>
                         </li>
                     </ul>
                     <ul className="ml-auto mr-2 md:hidden text-gray-800">
 
                         <li className="md:hidden">
-                            <i className="text-black dark:text-gray-300 hover:text-gray-400 fa-solid fa-bars" onClick={handleMenuToggle}></i>
+                            <button type="button" onClick={handleMenuToggle} aria-label="Open menu" aria-expanded={isMenuOpen} className="p-1">
+                                <i className="text-black dark:text-gray-300 hover:text-gray-400 fa-solid fa-bars" aria-hidden="true"></i>
+                            </button>
                         </li>
                     </ul>
                 </nav>
@@ -107,19 +109,19 @@ export function NavBar() {
                             <i className="fa-solid fa-x text-6xl text-white hover:text-gray-400" onClick={handleMenuToggle}></i>
                         </li>
                         <li>
-                            <a href="#" onClick={(e) => { e.preventDefault(); handleChange("home"); handleMenuToggle() }} className="text-6xl text-white hover:text-gray-400">
+                            <Link to="/" onClick={handleMenuToggle} className="text-6xl text-white hover:text-gray-400">
                                 home
-                            </a>
+                            </Link>
                         </li>
                         <li>
-                            <a href="#" onClick={(e) => { e.preventDefault(); handleChange("about"); handleMenuToggle() }} className="text-6xl text-white hover:text-gray-400">
+                            <Link to="/about" onClick={handleMenuToggle} className="text-6xl text-white hover:text-gray-400">
                                 about
-                            </a>
+                            </Link>
                         </li>
                         <li>
-                            <a href="#" onClick={(e) => { e.preventDefault(); handleChange("projects"); handleMenuToggle() }} className="text-6xl text-white hover:text-gray-400">
+                            <Link to="/projects" onClick={handleMenuToggle} className="text-6xl text-white hover:text-gray-400">
                                 projects
-                            </a>
+                            </Link>
                         </li>
                         <li>
                             <a href="/resume.pdf" download="resume.pdf" onClick={handleMenuToggle} className="text-6xl text-white hover:text-gray-400">
