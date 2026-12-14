@@ -1,23 +1,10 @@
 import projectsData from '../projects.json';
+import ProjectArt from '../components/ProjectArt';
 
 function ProjectCard({ project }) {
   return (
-    <article className="rounded-2xl overflow-hidden bg-neutral-200 dark:bg-neutral-800 shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col">
-      <div className="aspect-video bg-neutral-300 dark:bg-neutral-700 overflow-hidden flex items-center justify-center">
-        {project.imgSrc ? (
-          <img
-            src={project.imgSrc}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className="w-full h-full object-cover object-top"
-          />
-        ) : (
-          <span className="text-4xl font-semibold text-neutral-500 dark:text-neutral-500 select-none" aria-hidden>
-            {project.name.slice(0, 2).toUpperCase()}
-          </span>
-        )}
-      </div>
+    <article className="group rounded-2xl overflow-hidden bg-white/95 dark:bg-neutral-900/95 ring-1 ring-black/10 dark:ring-white/10 shadow-xl shadow-black/25 hover:shadow-2xl transition-shadow duration-300 flex flex-col">
+      <ProjectArt project={project} />
       <div className="p-5 flex flex-col flex-grow">
         <h2 className="text-xl font-semibold text-black dark:text-white mb-2">
           {project.name}
@@ -76,7 +63,7 @@ function Projects() {
 
   return (
     <div className="text-black dark:text-white container mx-auto px-4 py-6 mb-4">
-      <header className="mb-8">
+      <header className="mb-8 mx-auto max-w-xl rounded-2xl bg-white/90 dark:bg-neutral-900/90 ring-1 ring-black/10 dark:ring-white/10 shadow-xl shadow-black/25 px-6 py-5">
         <h1 className="text-3xl md:text-4xl font-bold text-center">Projects</h1>
         <p className="text-center text-neutral-600 dark:text-neutral-400 mt-2 max-w-xl mx-auto">
           Things I’ve built, at work and on my own.

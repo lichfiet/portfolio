@@ -43,9 +43,9 @@ export function NavBar() {
             </div>
             { /* NAVIGATION BAR FOR LARGER SCREENS */}
             <div className="p-6 justify-center items-center">
-                <nav className="container flex flex-row items-center md:space-x-4 dark:bg-neutral-800 bg-neutral-200 text-gray-800 p-3 px-4 lg:px-9 rounded-3xl shadow-xl w-full mx-auto">
+                <nav className="container flex flex-row items-center md:space-x-4 dark:bg-neutral-900/95 bg-white/95 backdrop-blur ring-1 ring-black/10 dark:ring-white/10 text-gray-800 p-3 px-4 lg:px-9 rounded-3xl shadow-xl shadow-black/25 w-full mx-auto">
                     <Link to="/" className="text-md md:text-lg font-bold dark:text-gray-300">
-                        trevor lichfield
+                        trevor poulter
                     </Link>
                     <ul className="flex space-x-4 ">
                         <li className="hidden md:block text-gray-800">

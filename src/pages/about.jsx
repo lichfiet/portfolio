@@ -1,83 +1,111 @@
+const panel =
+  "rounded-2xl bg-white/95 dark:bg-neutral-900/95 ring-1 ring-black/10 dark:ring-white/10 shadow-xl shadow-black/25 p-6 md:p-8";
+
+const linkClass = "text-black dark:text-white underline underline-offset-2 hover:no-underline";
+
+const STACK = [
+  ["devicon-python-plain colored", "Python"],
+  ["devicon-fastapi-plain colored", "FastAPI"],
+  ["devicon-react-original colored", "React"],
+  ["devicon-tailwindcss-original colored", "Tailwind"],
+  ["devicon-amazonwebservices-plain-wordmark colored", "AWS"],
+  ["devicon-terraform-plain colored", "Terraform"],
+  ["devicon-docker-plain colored", "Docker"],
+  ["devicon-kubernetes-plain colored", "Kubernetes"],
+  ["devicon-argocd-plain colored", "Argo CD"],
+  ["devicon-githubactions-plain colored", "GitHub Actions"],
+  ["devicon-postgresql-plain colored", "PostgreSQL"],
+];
+
 const About = function () {
+  return (
+    <div className="container mx-auto px-4 md:px-20 pb-16 text-black dark:text-neutral-200">
+      <div className="max-w-3xl mx-auto space-y-6">
+        <section className={panel}>
+          <h1 className="text-3xl font-bold text-black dark:text-white mb-4">About me</h1>
+          <div className="space-y-3 leading-relaxed">
+            <p>
+              I'm Trevor Poulter, a cloud and DevOps engineer. I got married recently and my last name
+              changed, so you might know me as Trevor Lichfield.
+            </p>
+            <p>
+              I've been into computers since my family's first one, where I played a lot of Roller Coaster
+              Tycoon and early Roblox. My first taste of web development was editing free HTML templates
+              for an SEO project. Then came a JavaScript class in middle school, and running Minecraft
+              servers in Docker with my dad. I started out in software support, where I learned SQL and how
+              real systems break. These days I work on the infrastructure and automation that keeps
+              software running.
+            </p>
+            <p>
+              On the side I build{' '}
+              <a href="https://openlingoapp.com" target="_blank" rel="noopener noreferrer" className={linkClass}>Open Lingo</a>,
+              a free language-learning app, and I look after the website for{' '}
+              <a href="https://opgd.trevorlichfield.com" target="_blank" rel="noopener noreferrer" className={linkClass}>On Point Garage Doors</a>.
+            </p>
+            <p>
+              Away from the keyboard I'm watering my plants, rock climbing, playing video games, traveling, or
+              making a good cup of coffee. I listen to a lot of K-pop and I'm learning Korean. I've been to
+              Korea twice.
+            </p>
+          </div>
+        </section>
 
-    return (
-        <div className="container mx-auto px-5 md:px-20">
+        <section className={panel}>
+          <h2 className="text-2xl font-semibold text-black dark:text-white mb-4">What I work with</h2>
+          <ul className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4">
+            {STACK.map(([icon, name]) => (
+              <li key={name} className="flex flex-col items-center gap-1.5 text-center">
+                <i className={`${icon} text-4xl`} aria-hidden="true"></i>
+                <span className="text-xs text-neutral-600 dark:text-neutral-400">{name}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-            {/* Placeholder image display - hidden for now */}
-            {/* <div className="flex gap-2 md:gap-4 overflow-x-auto py-4 mb-4 rounded-xl">
-                <img src="https://picsum.photos/seed/about1/400/240" alt="" className="flex-shrink-0 w-40 h-24 md:w-48 md:h-28 object-cover rounded-lg" />
-                <img src="https://picsum.photos/seed/about2/400/240" alt="" className="flex-shrink-0 w-40 h-24 md:w-48 md:h-28 object-cover rounded-lg" />
-                <img src="https://picsum.photos/seed/about3/400/240" alt="" className="flex-shrink-0 w-40 h-24 md:w-48 md:h-28 object-cover rounded-lg" />
-                <img src="https://picsum.photos/seed/about4/400/240" alt="" className="flex-shrink-0 w-40 h-24 md:w-48 md:h-28 object-cover rounded-lg" />
-            </div> */}
+        <section className={panel}>
+          <h2 className="text-2xl font-semibold text-black dark:text-white mb-3">Open source</h2>
+          <p className="leading-relaxed mb-3">
+            I like building things that help people, and open source is the easiest way to do that. Someday
+            I'd love to work somewhere like PBS, which feels like open source for information.
+          </p>
+          <p className="mb-2">Projects I've contributed to:</p>
+          <ul className="list-disc list-inside space-y-1">
+            <li>
+              <a href="https://github.com/grafana/loki" target="_blank" rel="noopener noreferrer" className={linkClass}>Grafana Loki</a>
+              <span className="text-neutral-600 dark:text-neutral-400"> (documentation)</span>
+            </li>
+            <li>
+              <a href="https://github.com/awsdocs/aws-doc-sdk-examples" target="_blank" rel="noopener noreferrer" className={linkClass}>AWS EventBridge examples</a>
+              <span className="text-neutral-600 dark:text-neutral-400"> (documentation)</span>
+            </li>
+            <li>
+              <a href="https://github.com/celery/celery" target="_blank" rel="noopener noreferrer" className={linkClass}>Celery</a>
+              <span className="text-neutral-600 dark:text-neutral-400"> (Python distributed task queue)</span>
+            </li>
+          </ul>
+        </section>
 
-            {/* Content Start */}
-            <div className="container mx-auto p-6 dark:bg-neutral-800 bg-neutral-200 rounded-xl shadow-xl">
-                <h1 className="text-xl font-bold">
-                    About Me
-                </h1>
-                <div className="p-2">
-                    <div id="work-lightspeed" className="">
-                        <p className="indent-3 mb-2">
-                            I've always been interested in technology, starting
-                            with my family's first computer, where I played a lot of classic computer games like
-                            Roller Coaster Tycoon, and an early Roblox. Later, I would have my first
-                            exposure to web development, modifying free HTML templates for an SEO project. I ended up taking
-                            a simple Javascript class
-                            in middle school, learned how to deploy Minecraft servers on docker with my dad, and have enjoyed
-                            exploring new technologies in my current software support role ever since.
-                        </p>
-                        <p className="indent-3 mb-2">
-                            When I'm not coding, you can find me watering my plants, rock climbing, playing video games, watching coding content, 
-                            traveling, or drinking a good cup of coffee. I'm into kpop, and I'm learning Korean—I've been to Korea twice.
-                        </p>
-                    </div>
-                </div>
-                <div className="mt-4  justify-center content-center">
-                    <h1 className='text-center mb-2 italic'>my tech stack</h1>
-                    <div className="flex justify-center text-3xl gap-3 overflow-x-auto">
-                        <i className="devicon-react-original"></i>
-                        <i className="devicon-express-original"></i>
-                        <i className="devicon-tailwindcss-original"></i>
-                        <i className="devicon-amazonwebservices-plain-wordmark"></i>
-                        <i className="devicon-terraform-plain"></i>
-                        <i className="devicon-docker-plain"></i>
-                        <i className="devicon-kubernetes-plain"></i>
-                        <i className="devicon-argocd-plain"></i>
-                    </div>
-                </div>
-                <h1 className="text-2xl font-semibold mt-6">Open Source</h1>
-                <p className="indent-3 mb-2">
-                    I just love open source. I like making technology that helps people, and I'd love to work at a place like PBS someday—I feel like that's kind of open source information in its own way.
-                </p>
-                <p className="indent-3 mb-2">
-                    Some projects I've contributed to:
-                </p>
-                <ul className="list-disc list-inside mb-5 space-y-1 indent-3">
-                    <li>
-                        <a href="https://github.com/grafana/loki" target="_blank" rel="noopener noreferrer" className="text-black dark:text-white underline hover:no-underline">Grafana Loki</a>
-                        <span className="text-neutral-600 dark:text-neutral-400"> — documentation</span>
-                    </li>
-                    <li>
-                        <a href="https://github.com/awsdocs/aws-doc-sdk-examples" target="_blank" rel="noopener noreferrer" className="text-black dark:text-white underline hover:no-underline">AWS EventBridge</a>
-                        <span className="text-neutral-600 dark:text-neutral-400"> — documentation</span>
-                    </li>
-                    <li>
-                        <a href="https://github.com/celery/celery" target="_blank" rel="noopener noreferrer" className="text-black dark:text-white underline hover:no-underline">Celery</a>
-                        <span className="text-neutral-600 dark:text-neutral-400"> — Python distributed task queue</span>
-                    </li>
-                </ul>
-                <h1 className="text-2xl font-semibold">Music</h1>
-                <p className="indent-3 mb-2">
-                    I think music is very important to me—it's accompanied many emotions in my life. I like kpop and older stuff too. Below is my geriatric pop playlist (pre-2000s) that I regularly listen to.
-                </p>
-
-                <div className="w-full">
-                    <iframe src="https://open.spotify.com/embed/playlist/0G7BnxP1X1M827QDhg0AB5?utm_source=generator" width="100%" height="400" frameBorder="0" allowFullScreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Geriatric pop playlist" className="rounded-lg"></iframe>
-                </div>
-            </div>
-        </div >
-    )
-}
+        <section className={panel}>
+          <h2 className="text-2xl font-semibold text-black dark:text-white mb-3">Music</h2>
+          <p className="leading-relaxed mb-4">
+            Music has been there for a lot of my life. I like K-pop and older stuff too. Here's my geriatric
+            pop playlist (pre-2000s), which I listen to all the time.
+          </p>
+          <iframe
+            src="https://open.spotify.com/embed/playlist/0G7BnxP1X1M827QDhg0AB5?utm_source=generator"
+            width="100%"
+            height="400"
+            frameBorder="0"
+            allowFullScreen=""
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+            title="Geriatric pop playlist on Spotify"
+            className="rounded-lg"
+          ></iframe>
+        </section>
+      </div>
+    </div>
+  );
+};
 
 export default About;

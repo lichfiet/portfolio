@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import projectsData from '../projects.json';
+import ProjectArt from './ProjectArt';
 
 const RECENT_COUNT = 3;
 
@@ -10,21 +11,11 @@ function RecentProjects() {
     .slice(0, RECENT_COUNT);
 
   const cardClass =
-    'group flex flex-col rounded-2xl overflow-hidden bg-neutral-200 dark:bg-neutral-800 shadow-lg hover:shadow-xl transition-all duration-300 motion-safe:hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 dark:focus-visible:ring-neutral-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-neutral-900';
+    'group flex flex-col rounded-2xl overflow-hidden bg-white/95 dark:bg-neutral-900/95 ring-1 ring-black/10 dark:ring-white/10 shadow-xl shadow-black/25 hover:shadow-2xl transition-all duration-300 motion-safe:hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 dark:focus-visible:ring-neutral-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-neutral-900';
 
   const body = (project) => (
     <>
-      {project.imgSrc && (
-        <div className="aspect-video overflow-hidden bg-neutral-300 dark:bg-neutral-700">
-          <img
-            src={project.imgSrc}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className="w-full h-full object-cover object-top motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-[1.03]"
-          />
-        </div>
-      )}
+      <ProjectArt project={project} />
       <div className="p-4 flex flex-col flex-grow">
         <h3 className="font-semibold text-lg text-black dark:text-white">
           {project.name}
@@ -51,7 +42,7 @@ function RecentProjects() {
 
   return (
     <section className="mt-8 px-4 md:px-0">
-      <h2 className="text-center text-2xl font-medium text-black dark:text-white mb-6">
+      <h2 className="text-center text-2xl font-medium text-black dark:text-white mb-6 [text-shadow:0_1px_8px_rgba(0,0,0,.35)] dark:[text-shadow:0_1px_8px_rgba(0,0,0,.9)]">
         Recent projects
       </h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">

@@ -93,11 +93,20 @@
     ],
     "techStack": [
       "Python",
+      "Celery",
+      "Amazon SQS",
       "Kubernetes",
       "Terraform"
     ],
     "repos": [],
-    "started_date": "2025-05-01"
+    "started_date": "2025-05-01",
+    "logos": [
+      "devicon-python-plain colored",
+      "/icons/celery.svg",
+      "devicon-amazonwebservices-plain-wordmark colored",
+      "devicon-kubernetes-plain colored",
+      "devicon-terraform-plain colored"
+    ]
   },
   {
     "name": "Python Modularization & Documentation",
@@ -114,7 +123,12 @@
       "CI/CD"
     ],
     "repos": [],
-    "started_date": "2025-02-01"
+    "started_date": "2025-02-01",
+    "logos": [
+      "devicon-python-plain colored",
+      "devicon-gitlab-plain colored",
+      "devicon-markdown-original"
+    ]
   },
   {
     "name": "Postgres ERD with Inline Documentation",
@@ -130,7 +144,10 @@
       "Software Documentation"
     ],
     "repos": [],
-    "started_date": "2023-08-01"
+    "started_date": "2023-08-01",
+    "logos": [
+      "devicon-postgresql-plain colored"
+    ]
   },
   {
     "name": "Support SQL Query Library",
@@ -145,7 +162,11 @@
       "GitHub"
     ],
     "repos": [],
-    "started_date": "2023-08-01"
+    "started_date": "2023-08-01",
+    "logos": [
+      "devicon-postgresql-plain colored",
+      "devicon-github-original"
+    ]
   },
   {
     "name": "Monolith Uptime Tracking Dashboard",
@@ -161,6 +182,12 @@
       "React.js"
     ],
     "repos": [],
-    "started_date": "2024-06-01"
+    "started_date": "2024-06-01",
+    "logos": [
+      "devicon-fastapi-plain colored",
+      "devicon-datadog-original colored",
+      "devicon-dynamodb-plain colored",
+      "devicon-react-original colored"
+    ]
   }
 ]
